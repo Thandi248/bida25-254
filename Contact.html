@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/fav_2.png" type="image/x-icon">
+    <title>Contact - Thandi's Bakery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+        <style>
+    .hero {
+      margin-top: 3.5rem;
+      height: 97vh;
+      min-height: 500px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/contact_bakery.jpg') center 30% / cover no-repeat;
+      transform: scale(1.06);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06) translateY(0px); }
+      to   { transform: scale(1.12) translateY(-20px); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 32, 0.663);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 7% 5rem;
+      max-width: 700px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px; 
+      height: 1px;
+      background: var(--accent-color);
+    }
+    .hero h1 {
+      font-family: 'fraunces', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: rgb(0, 0, 0);
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.666);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 380px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+       /* ─── UTILS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    </style>
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <div class="navbar-brand poppins-bold" href="index.html"> Thandi's Bakery</div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="Menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="Contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="About.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="feedback.html">Feedback</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+        <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"></div>
+      <h1>Contact<br><em>Us</em></h1>
+      <p class="hero-sub">Your dream cake is just a chat away.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT CONTENT -->
+  <main style="padding: 4rem 5%; max-width: 1200px; margin: 0 auto;">
+    <!-- Contact Info Grid -->
+    <section style="margin-bottom: 4rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+
+        <div style="padding: 2rem; border: 1px solid rgba(200,147,42,0.15); border-radius: 16px; background: rgba(151,122,93,0.04);">
+          <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); font-weight: 700; margin-bottom: 0.8rem;">📍 Location</div>
+          <div style="font-family: 'Fraunces', serif; font-size: 18px; color: #1a1612; margin-bottom: 8px;">Gaborone</div>
+          <div style="font-size: 14px; color: var(--muted); line-height: 1.6;">
+            Plot 123, Main Street<br>
+            Gaborone, Botswana<br>
+            BW 00001
+          </div>
+        </div>
+
+        <div style="padding: 2rem; border: 1px solid rgba(200,147,42,0.15); border-radius: 16px; background: rgba(151,122,93,0.04);">
+          <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); font-weight: 700; margin-bottom: 0.8rem;">📞 Get in Touch</div>
+          <div style="font-size: 14px; color: #1a1612; line-height: 1.8;">
+            <a href="tel:+26772000000" style="color: var(--accent-color); text-decoration: none;">+267 72 000 000</a><br>
+            <a href="mailto:hello@thandisbakery.bw" style="color: var(--accent-color); text-decoration: none;">hello@thandisbakery.bw</a>
+          </div>
+        </div>
+
+        <div style="padding: 2rem; border: 1px solid rgba(200,147,42,0.15); border-radius: 16px; background: rgba(151,122,93,0.04);">
+          <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); font-weight: 700; margin-bottom: 0.8rem;">⏰ Hours</div>
+          <div style="font-size: 13px; color: #1a1612; line-height: 1.8;">
+            <strong>Mon–Fri:</strong> 6:30 am – 6:00 pm<br>
+            <strong>Sat:</strong> 7:00 am – 4:00 pm<br>
+            <strong>Sun:</strong> 8:00 am – 1:00 pm
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Form & Info -->
+    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 4rem;">
+
+      <!-- Form -->
+      <div>
+        <h2>Send us a Message</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem; line-height: 1.6;">Have questions about our products or want to place a custom order? Fill out the form below and we'll get back to you within 24 hours.</p>
+
+        <form style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div>
+            <label style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #1a1612; display: block; margin-bottom: 0.5rem;">Full Name</label>
+            <input type="text" placeholder="Your name" style="width: 100%; padding: 12px 16px; border: 1px solid rgba(200,147,42,0.2); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px;">
+          </div>
+
+          <div>
+            <label style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #1a1612; display: block; margin-bottom: 0.5rem;">Email</label>
+            <input type="email" placeholder="your@email.com" style="width: 100%; padding: 12px 16px; border: 1px solid rgba(200,147,42,0.2); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px;">
+          </div>
+
+          <div>
+            <label style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #1a1612; display: block; margin-bottom: 0.5rem;">Phone</label>
+            <input type="tel" placeholder="+267 XX XXX XXXX" style="width: 100%; padding: 12px 16px; border: 1px solid rgba(200,147,42,0.2); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px;">
+          </div>
+
+          <div>
+            <label style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #1a1612; display: block; margin-bottom: 0.5rem;">Subject</label>
+            <select style="width: 100%; padding: 12px 16px; border: 1px solid rgba(200,147,42,0.2); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; background: white;">
+              <option>General Enquiry</option>
+              <option>Custom Order</option>
+              <option>Feedback</option>
+              <option>Catering Request</option>
+              <option>Partnership</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: #1a1612; display: block; margin-bottom: 0.5rem;">Message</label>
+            <textarea placeholder="Tell us how we can help..." rows="6" style="width: 100%; padding: 12px 16px; border: 1px solid rgba(200,147,42,0.2); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; resize: vertical;"></textarea>
+          </div>
+
+          <button type="submit" style="background: var(--accent-color); color: var(--bg); border: none; padding: 14px 28px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; margin-top: 0.5rem;">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <h2>Why Contact Us?</h2>
+
+        <div style="display: flex; flex-direction: column; gap: 1.8rem;">
+
+          <div>
+            <div style="font-size: 20px; margin-bottom: 0.5rem;">🎂</div>
+            <h3 style="font-size: 16px; font-weight: 600; color: #1a1612; margin-bottom: 0.5rem;">Custom Orders</h3>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">Planning a celebration? We create bespoke cakes tailored to your vision. 48 hours' notice required.</p>
+          </div>
+
+          <div>
+            <div style="font-size: 20px; margin-bottom: 0.5rem;">👥</div>
+            <h3 style="font-size: 16px; font-weight: 600; color: #1a1612; margin-bottom: 0.5rem;">Catering & Events</h3>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">Looking for fresh pastries and artisan breads for your event? We offer bulk orders and catering packages.</p>
+          </div>
+
+          <div>
+            <div style="font-size: 20px; margin-bottom: 0.5rem;">💌</div>
+            <h3 style="font-size: 16px; font-weight: 600; color: #1a1612; margin-bottom: 0.5rem;">Feedback & Suggestions</h3>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">We'd love to hear from you! Your feedback helps us improve and create the menu items you'll love.</p>
+          </div>
+
+          <div>
+            <div style="font-size: 20px; margin-bottom: 0.5rem;">🤝</div>
+            <h3 style="font-size: 16px; font-weight: 600; color: #1a1612; margin-bottom: 0.5rem;">Wholesale & Partnerships</h3>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">Interested in stocking our products? Reach out to discuss wholesale opportunities and partnerships.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section style="background: linear-gradient(135deg, rgba(200,147,42,0.08) 0%, rgba(151,122,93,0.08) 100%); padding: 3rem; border-radius: 16px; text-align: center; border: 1px solid rgba(200,147,42,0.15);">
+      <h2>Stay in the Loop</h2>
+      <p style="color: var(--muted); margin-bottom: 1.5rem; max-width: 500px; margin-left: auto; margin-right: auto;">Get updates on new menu items, weekend specials, and exclusive offers delivered straight to your inbox.</p>
+      <form style="display: flex; gap: 0.5rem; max-width: 420px; margin: 0 auto;">
+        <input type="email" placeholder="Your email" style="flex: 1; padding: 12px 16px; border: 1px solid rgba(200,147,42,0.3); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px;">
+        <button type="submit" style="background: var(--accent-color); color: var(--bg); border: none; padding: 12px 24px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;">Subscribe</button>
+      </form>
+    </section>
+
+  </main>
+
+<!--footer-->
+<footer class="bg-dark text-light py-1">
+    <div class="container">
+        <div class="footer-logo">
+            <div class="navbar-brand poppins-bold" href="index.html"> Thandi's Bakery</div>            
+        </div>
+    </div>
+    <div class="footer-nav">
+                <a href="index.html" class="text-light mx-2">Home</a>
+                <a href="Menu.html" class="text-light mx-2">Menu</a>
+                <a href="Contact.html" class="text-light mx-2">Contact</a>
+                <a href="About.html" class="text-light mx-2">About</a>
+                <a href="feedback.html" class="text-light mx-2">Feedback</a>
+    </div>
+        <div class="footer-bottom">
+            <p class="text-center">&copy; 2026 Thandi's Bakery. All rights reserved.</p>
+            <div class="social-icons text-center mt-3">
+                <a href="#" class="text-light mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>  
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+     
+</body>

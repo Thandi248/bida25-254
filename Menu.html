@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="images/fav_2.png" type="image/x-icon">
+  <title>Menu - Thandi's Bakery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+        body {
+      font-family: 'DM Sans', sans-serif;
+
+    }
+        /* ─── NOISE GRAIN OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .hero {
+      margin-top: 3.5rem;
+      height: 97vh;
+      min-height: 500px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/menu_cake.jpg') center 30% / cover no-repeat;
+      transform: scale(1.06);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06) translateY(0px); }
+      to   { transform: scale(1.12) translateY(-20px); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 32, 0.663);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 7% 5rem;
+      max-width: 700px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px; 
+      height: 1px;
+      background: var(--accent-color);
+    }
+    .hero h1 {
+      font-family: 'fraunces', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: rgb(0, 0, 0);
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.666);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 380px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .cat-strip {
+      position: sticky;
+      top: 68px;
+      z-index: 90;
+      background: rgba(10, 9, 6, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(200, 147, 42, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 5%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-btn {
+      flex-shrink: 0;
+      padding: 16px 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.458);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .cat-btn:hover {
+      color: var(--accent-color)
+    }
+    .cat-btn.on {
+      color: var(--accent-color);
+      border-bottom-color: var(--accent-color);
+    }
+    /* - SECTION WRAPPER - */
+    .menu-wrap { 
+      padding: 0 0 6rem;
+    }
+    .menu-section {
+      padding: 4rem 0 1rem;
+    }
+    .sect-header {
+      padding: 0 5%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 16px;
+    }
+    .sec-header-left {
+            margin-left: 25px;
+    }
+    .sec-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      color: var(--accent-color);
+      line-height: 1;
+      
+    }
+    .sec-title em { font-style: italic; font-weight: 600; }
+    .sec-nav {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .arrow-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-color);
+      color: #1a1612;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      margin-right: -26px;
+            margin-left: 25px;
+    }
+    .arrow-btn:hover { 
+      background: var(--accent-color); 
+      color: var(--light-brown) !important; 
+    }
+
+    /* ─── SLIDER TRACK ─── */
+    .slider-viewport {
+      overflow: hidden;
+      padding: 0 5%;
+      position: relative;
+    }
+    .slider-viewport::after {
+      content: '';
+      position: absolute;
+      right: 0; 
+      top: 0; 
+      bottom: 0;
+      width: 80px;
+      background: linear-gradient(to right, transparent, rgba(10, 9, 5, 0.25));
+      pointer-events: none;
+    }
+    .slider-track {
+      display: flex;
+      gap: 18px;
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    /* ─── PRODUCT CARD ─── */
+    .p-card {
+      flex: 0 0 260px;
+      background:#977a5d09;
+      border: 2px solid rgba(200,147,42,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .p-card:hover {
+      border-color: rgba(200,147,42,0.4);
+      transform: translateY(-6px);
+    }
+
+    .p-card-img {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .p-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .p-card:hover .p-card-img img { transform: scale(1.08); }
+
+    /* shimmer loading state */
+    .p-card-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #1a1612 30%, #2a221a 50%, #1a1612 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+    .p-card-img.loaded::before { opacity: 0; pointer-events: none; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    .p-badges {
+      position: absolute;
+      top: 10px; left: 10px;
+      display: flex; gap: 5px; flex-wrap: wrap;
+      z-index: 2;
+    }
+    .badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .b-fave  { background: rgba(200,147,42,0.25); color: #e8b84b; }
+    .b-new   { background: rgba(30,140,80,0.25);  color: #5ecf96; }
+    .b-vegan { background: rgba(50,110,30,0.25);  color: #88d45a; }
+    .b-gf    { background: rgba(190,60,60,0.22);  color: #f07070; }
+
+    /* quick-order pill that appears on hover */
+    .p-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,9,6,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 3;
+    }
+    .p-card:hover .p-card-overlay { opacity: 1; }
+    .quick-order {
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      transform: translateY(10px);
+      transition: transform 0.3s;
+    }
+    .p-card:hover .quick-order { transform: translateY(0); }
+
+    .p-card-body { padding: 16px 18px 18px; }
+    .p-card-name {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1612;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .p-card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .p-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p-card-price {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+    .p-card-cat {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── FEATURED BANNER between sections ─── */
+    .feat-banner {
+      margin: 3rem 5%;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      height: 220px;
+      display: flex;
+      align-items: center;
+    }
+    .feat-banner-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 0.6s ease;
+    }
+    .feat-banner:hover .feat-banner-bg { transform: scale(1.1); }
+    .feat-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10,9,6,0.88) 40%, rgba(10,9,6,0.2) 100%);
+    }
+    .feat-banner-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2.5rem;
+    }
+    .feat-banner-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .feat-banner-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+    .feat-banner-title em { font-style: italic; color: var(--accent-color); }
+    .feat-banner-note {
+      font-size: 12px;
+      color: rgba(237,224,204,0.6);
+      font-weight: 300;
+    }
+
+    /* ─── HOURS GRID ─── */
+    .hours-grid {
+      margin: 2rem 5% 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      border: 1px solid rgba(236,220,219,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .h-cell {
+      padding: 24px 26px;
+      border-right: 1px solid rgba(236,220,219,0.08);
+      position: relative;
+    }
+    .h-cell:last-child { border-right: none; }
+    .h-cell::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 26px; right: 26px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent-color), transparent);
+      opacity: 0.4;
+    }
+    .h-label {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .h-val {
+      font-family: 'Fraunces', serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: #1a1612;
+    }
+
+    /* ─── UTILS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 576px) {
+      .p-card { flex: 0 0 220px; }
+      .feat-banner { height: 170px; }
+      .h-cell { border-right: none; border-bottom: 1px solid #1a1612; }
+      .h-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <div class="navbar-brand poppins-bold" href="index.html">Thandi's Bakery</div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="Menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Gaborone · Baked Daily</div>
+      <h1>Our<br><em>Menu</em></h1>
+      <p class="hero-sub">Every item handcrafted from scratch each morning — from sourdough loaves to celebration cakes.</p>
+    </div>
+  </section>
+
+  <!-- STICKY CATEGORY STRIP -->
+  <div class="cat-strip" id="catStrip">
+    <button class="cat-btn on" data-id="breads">Breads</button>
+    <button class="cat-btn" data-id="pastries">Pastries</button>
+    <button class="cat-btn" data-id="cakes">Cakes</button>
+    <button class="cat-btn" data-id="drinks">Drinks</button>
+    <button class="cat-btn" data-id="specials">Specials</button>
+  </div>
+
+  <!-- MENU CONTENT -->
+  <main class="menu-wrap">
+    <!-- ═══ BREADS ═══ -->
+    <section class="menu-section" id="breads">
+      <div class="sec-header">
+        <div class="sec-header-left">
+          <div class="sec-title">Artisan Breads</div>
+        </div>
+        <div class="sec-nav">
+          <button class="arrow-btn" onclick="slide('breads-track', -1)"><i class="fas fa-arrow-left"></i></button>
+          <button class="arrow-btn" onclick="slide('breads-track', 1)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="breads-track">
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Artisan-Bread-square-FS-46.jpg">
+              <img src="images/Sourdough-Babka_2025_Lifestyle_H_0736.avif" alt="Classic Sourdough">
+              <div class="p-badges"><span class="badge b-fave">★ Fave</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Classic Sourdough</div>
+              <div class="p-card-desc">Long-fermented wild yeast loaf with a crackling crust and open crumb. Whole or half available.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 45</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/360_F_190352369_htUnTxBEE1PqeZhf9GLRto5tdjCS5OKd.jpg">
+              <img src="images/seeded-light-rye-3.jpg" alt="Seeded Rye">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Seeded Rye</div>
+              <div class="p-card-desc">Dark rye with sunflower, sesame & flax seeds. Dense, hearty and deeply flavourful.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 40</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/french-bread.jpg">
+              <img src="images/rosemary-focaccia-0324FEAT_38677-realsimple-af127dc60d2d4e5082d883b92db6b5f9.jpg" alt="Rosemary Focaccia">
+              <div class="p-badges"><span class="badge b-vegan">Vegan</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Rosemary Focaccia</div>
+              <div class="p-card-desc">Pillowy Italian flatbread drizzled with olive oil and fresh rosemary from our garden.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 35</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Sourdough-Babka_2025_Lifestyle_H_0736.avif">
+              <img src="images/easy-brioche-recipe-31.jpg" alt="Brioche Loaf">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Brioche Loaf</div>
+              <div class="p-card-desc">Buttery, egg-enriched pull-apart loaf — perfect toasted with honey or savoury spreads.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 55</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/CHEDDAR-BREAD-2.jpg">
+              <img src="images/CHEDDAR-BREAD-2.jpg" alt="Cheddar Garlic Loaf">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Cheddar Garlic Loaf</div>
+              <div class="p-card-desc">Soft pull-apart bread loaded with sharp cheddar and roasted garlic butter.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 50</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Artisan-Bread-2-of-5.jpg">
+              <img src="images/seeded-harvest.jpg" alt="Seeded Harvest Loaf">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Seeded Harvest Loaf</div>
+              <div class="p-card-desc">Wholegrain loaf packed with pumpkin, poppy and chia seeds. Nutty and nourishing.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 48</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+                   
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Artisan-Bread-2-of-5.jpg">
+              <img src="images/italian_ciabatta.jpg" alt="Seeded Harvest Loaf">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Italian Ciabatta</div>
+              <div class="p-card-desc">Wholegrain loaf packed with pumpkin, poppy and chia seeds. Nutty and nourishing.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 48</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+                   
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Artisan-Bread-2-of-5.jpg">
+              <img src="images/french_baguette.jpeg" alt="Seeded Harvest Loaf">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name"> French Baguette</div>
+              <div class="p-card-desc">Wholegrain loaf packed with pumpkin, poppy and chia seeds. Nutty and nourishing.</div>
+              <div class="p-card-foot">
+                <span class="p-card-price">P 48</span>
+                <span class="p-card-cat">Bread</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    
+    <!-- ═══ PASTRIES ═══ -->
+    <section class="menu-section" id="pastries">
+      <div class="sec-header">
+        <div class="sec-header-left">
+          <div class="sec-title">Fresh Pastries</div>
+        </div>
+        <div class="sec-nav">
+          <button class="arrow-btn" onclick="slide('pastries-track', -1)"><i class="fas fa-arrow-left"></i></button>
+          <button class="arrow-btn" onclick="slide('pastries-track', 1)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="pastries-track">
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/360_F_333110548_FlBGumb5xN7XLvo31S5n9Kq5PHa20Yp5.jpg">
+              <img src="images/butter_croissant.jpeg" alt="Butter Croissant">
+              <div class="p-badges"><span class="badge b-fave">★ Fave</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Butter Croissant</div>
+              <div class="p-card-desc">72-hour laminated dough with pure European butter. Flaky, golden, impossibly light.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 22</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/chocolate cake.avif">
+              <img src="images/pain_au.jpg" alt="Pain au Chocolat">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Pain au Chocolat</div>
+              <div class="p-card-desc">Two dark chocolate batons wrapped in crisp croissant layers. A daily indulgence.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 28</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/istockphoto-1223423223-612x612.jpg">
+              <img src="images/lemon_danish.jpg" alt="Lemon Curd Danish">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Lemon Curd Danish</div>
+              <div class="p-card-desc">Cream cheese base with house-made lemon curd and a dusting of icing sugar.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 30</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake 1.jpg">
+              <img src="images/cinnamon_roll.jpg" alt="Cinnamon Roll">
+              <div class="p-badges"><span class="badge b-new">New</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Cinnamon Roll</div>
+              <div class="p-card-desc">Pillowy swirl with brown sugar and cinnamon, finished with vanilla cream cheese glaze.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 32</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Vegan-Banana-Bread-GF05943-1.jpg">
+              <img src="images/blueberry_muffin.jpg" alt="Blueberry Muffin">
+              <div class="p-badges"><span class="badge b-gf">GF Option</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Blueberry Muffin</div>
+              <div class="p-card-desc">Bursting with wild blueberries and finished with a lemon sugar crunch top.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 20</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Vegan-Banana-Bread-GF05943-1.jpg">
+              <img src="images/sfogliatella.jpg" alt="Blueberry Muffin">
+              <div class="p-badges"><span class="badge b-gf">GF Option</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Sfogliatella</div>
+              <div class="p-card-desc">Bursting with wild blueberries and finished with a lemon sugar crunch top.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 20</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Vegan-Banana-Bread-GF05943-1.jpg">
+              <img src="images/palmiers.jpg" alt="Blueberry Muffin">
+              <div class="p-badges"><span class="badge b-gf">GF Option</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Palmiers</div>
+              <div class="p-card-desc">Bursting with wild blueberries and finished with a lemon sugar crunch top.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 20</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Vegan-Banana-Bread-GF05943-1.jpg">
+              <img src="images/almond_croissant.jpeg" alt="Blueberry Muffin">
+              <div class="p-badges"><span class="badge b-gf">GF Option</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Almond Croissant</div>
+              <div class="p-card-desc">Bursting with wild blueberries and finished with a lemon sugar crunch top.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 20</span><span class="p-card-cat">Pastry</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAKES ═══ -->
+    <section class="menu-section" id="cakes">
+      <div class="sec-header">
+        <div class="sec-header-left">
+          <div class="sec-title">Celebration Cakes</div>
+        </div>
+        <div class="sec-nav">
+          <button class="arrow-btn" onclick="slide('cakes-track', -1)"><i class="fas fa-arrow-left"></i></button>
+          <button class="arrow-btn" onclick="slide('cakes-track', 1)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="cakes-track">
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake 2.jpg">
+              <img src="images/victoria_sponge.jpg" alt="Victoria Sponge">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Victoria Sponge</div>
+              <div class="p-card-desc">Light vanilla sponge layered with strawberry jam and freshly whipped cream.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 280</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/appetizing-chocolate-cake-cherries-chocolate-chips-dark-brown-background-appetizing-chocolate-cake-cherries-372491849.webp">
+              <img src="images/appetizing-chocolate-cake-cherries-chocolate-chips-dark-brown-background-appetizing-chocolate-cake-cherries-372491849.webp" alt="Chocolate Fudge Cake">
+              <div class="p-badges"><span class="badge b-fave">★ Fave</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Chocolate Fudge Cake</div>
+              <div class="p-card-desc">Three layers of dark chocolate sponge with ganache frosting and a glossy mirror glaze.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 320</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/birthday-cake-blue-table-resolution-and-high-quality-beautiful-photo-2REKPYH.jpg">
+              <img src="images/malva_pudding.jpg" alt="Malva Pudding Cake">
+              <div class="p-badges"><span class="badge b-new">New</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Malva Pudding Cake</div>
+              <div class="p-card-desc">A Botswana twist on the Cape classic — warm, sticky, soaked in apricot custard sauce.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 300</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Sticky-carrot-and-date-cake-with-tahini-maple-icing-29d491d.jpg">
+              <img src="images/Sticky-carrot-and-date-cake-with-tahini-maple-icing-29d491d.jpg" alt="Sticky Carrot & Date">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Sticky Carrot & Date</div>
+              <div class="p-card-desc">Moist spiced carrot cake with medjool dates, topped with tahini maple icing.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 290</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/triple-chocolate-cake-4-600x900.webp">
+              <img src="images/Triple_Chocolate_Cake.jpg" alt="Triple Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Triple Chocolate</div>
+              <div class="p-card-desc">Dark, milk and white chocolate layered in a show-stopping 3-tier cake.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 340</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/vegan_banana.jpg" alt="Vegan Banana Bread">
+              <div class="p-badges">
+                <span class="badge b-vegan">Vegan</span>
+                <span class="badge b-gf">GF</span>
+              </div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Vegan Banana Bread</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/white_almond_cake.jpg" alt="Vegan Banana Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">White Almond Wedding Cake</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/birthday-cake-blue-table-resolution-and-high-quality-beautiful-photo-2REKPYH.jpg" alt="Vegan Banana Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Confetti Cake</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/pinata_cake.webp" alt="Vegan Banana Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Pinata Cake</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DRINKS ═══ -->
+    <section class="menu-section" id="drinks">
+      <div class="sec-header">
+        <div class="sec-header-left">
+          <div class="sec-title">Hot Drinks</div>
+        </div>
+        <div class="sec-nav">
+          <button class="arrow-btn" onclick="slide('drinks-track', -1)"><i class="fas fa-arrow-left"></i></button>
+          <button class="arrow-btn" onclick="slide('drinks-track', 1)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="drinks-track">
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake 3.jpg">
+              <img src="images/flat_white.jpg" alt="Flat White">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Flat White</div>
+              <div class="p-card-desc">Double ristretto with velvety microfoam. Our house blend, roasted locally in Gaborone.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 28</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake 4.jpg">
+              <img src="images/cappuccino.jpg" alt="Cappuccino">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Cappuccino</div>
+              <div class="p-card-desc">Espresso with equal parts steamed and frothed milk, dusted with cocoa powder.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 26</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/eating_cake.jpg">
+              <img src="images/rooibos-latte.jpg" alt="Rooibos Latte">
+              <div class="p-badges"><span class="badge b-vegan">Vegan</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Rooibos Latte</div>
+              <div class="p-card-desc">Steamed oat or full cream milk with South African rooibos. Naturally caffeine-free.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 30</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/about_cake.jpg">
+              <img src="images/iced_latte.jpeg" alt="Drinking Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Iced Latte</div>
+              <div class="p-card-desc">70% Callebaut dark chocolate whisked with steamed milk and a pinch of sea salt.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 32</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+                   
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/about_cake.jpg">
+              <img src="images/hot_chocolate.jpg" alt="Drinking Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Hot Chocolate</div>
+              <div class="p-card-desc">70% Callebaut dark chocolate whisked with steamed milk and a pinch of sea salt.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 32</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+                   
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/about_cake.jpg">
+              <img src="images/matcha_latte.jpg" alt="Drinking Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Matcha Latte</div>
+              <div class="p-card-desc">70% Callebaut dark chocolate whisked with steamed milk and a pinch of sea salt.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 32</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/about_cake.jpg">
+              <img src="images/cold_brew.jpg" alt="Drinking Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Cold Brew</div>
+              <div class="p-card-desc">70% Callebaut dark chocolate whisked with steamed milk and a pinch of sea salt.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 32</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/about_cake.jpg">
+              <img src="images/smoothie.jpg" alt="Drinking Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Smoothie</div>
+              <div class="p-card-desc">70% Callebaut dark chocolate whisked with steamed milk and a pinch of sea salt.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 32</span><span class="p-card-cat">Drink</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SPECIALS ═══ -->
+    <section class="menu-section" id="specials">
+      <div class="sec-header">
+        <div class="sec-header-left">
+          <div class="sec-title">Weekend Specials</div>
+        </div>
+        <div class="sec-nav">
+          <button class="arrow-btn" onclick="slide('specials-track', -1)"><i class="fas fa-arrow-left"></i></button>
+          <button class="arrow-btn" onclick="slide('specials-track', 1)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="specials-track">
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/bread-pudding-1-6.jpg">
+              <img src="images/bread-pudding-1-6.jpg" alt="Bread Pudding">
+              <div class="p-badges"><span class="badge b-fave">★ Fave</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Bread Pudding</div>
+              <div class="p-card-desc">House brioche in vanilla custard, baked golden and served warm with bourbon caramel sauce.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 45</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Bread-Pudding-Bourbon-Caramel-Sauce-Thumbnail.jpeg">
+              <img src="images/triple_choc_br.jpg" alt="Triple Chocolate Brownie">
+              <div class="p-badges"><span class="badge b-new">New</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Triple Choc Brownie</div>
+              <div class="p-card-desc">Dark, milk and white chocolate in one fudgy square. Crisp edges, gooey centre.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 35</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/8378855-korean-style-cream-cheese-garlic-bread-DDMFS-Beauty-4x3-d2af8abd2a8d4e8bbd407fbf5fcd7a61.jpg">
+              <img src="images/8378855-korean-style-cream-cheese-garlic-bread-DDMFS-Beauty-4x3-d2af8abd2a8d4e8bbd407fbf5fcd7a61.jpg" alt="Cream Cheese Garlic Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Cream Cheese Garlic Bread</div>
+              <div class="p-card-desc">Korean-style pull-apart loaf filled with herb cream cheese, baked until caramelised.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 55</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/What-Are-the-Signs-of-a-High-Quality-Cake.webp">
+              <img src="images/What-Are-the-Signs-of-a-High-Quality-Cake.webp" alt="Cake of the Weekend">
+              <div class="p-badges"><span class="badge b-new">Rotating</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Cake of the Weekend</div>
+              <div class="p-card-desc">A surprise creation from our pastry chef — changes every Friday. Ask at the counter.</div>
+              <div class="p-card-foot"><span class="p-card-price">Ask us</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/What-Are-the-Signs-of-a-High-Quality-Cake.webp">
+              <img src="images/vanilla_layer.jpg" alt="Cake of the Weekend">
+              <div class="p-badges"><span class="badge b-new">Rotating</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Vanilla Layer Cake by Slice</div>
+              <div class="p-card-desc">A surprise creation from our pastry chef — changes every Friday. Ask at the counter.</div>
+              <div class="p-card-foot"><span class="p-card-price">Ask us</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/What-Are-the-Signs-of-a-High-Quality-Cake.webp">
+              <img src="images/drip_mini.jpg" alt="Cake of the Weekend">
+              <div class="p-badges"><span class="badge b-new">Rotating</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Drip Cake Mini</div>
+              <div class="p-card-desc">A surprise creation from our pastry chef — changes every Friday. Ask at the counter.</div>
+              <div class="p-card-foot"><span class="p-card-price">Ask us</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/What-Are-the-Signs-of-a-High-Quality-Cake.webp">
+              <img src="images/pain_au.jpg" alt="Cake of the Weekend">
+              <div class="p-badges"><span class="badge b-new">Rotating</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Pain au Chocolat</div>
+              <div class="p-card-desc">A surprise creation from our pastry chef — changes every Friday. Ask at the counter.</div>
+              <div class="p-card-foot"><span class="p-card-price">Ask us</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/What-Are-the-Signs-of-a-High-Quality-Cake.webp">
+              <img src="images/red_velvet.jpg" alt="Cake of the Weekend">
+              <div class="p-badges"><span class="badge b-new">Rotating</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Red Velvet Slice</div>
+              <div class="p-card-desc">A surprise creation from our pastry chef — changes every Friday. Ask at the counter.</div>
+              <div class="p-card-foot"><span class="p-card-price">Ask us</span><span class="p-card-cat">Special</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <div class="hours-grid">
+      <div class="h-cell">
+        <div class="h-label">Mon – Fri</div>
+        <div class="h-val">6:30 am – 6:00 pm</div>
+      </div>
+      <div class="h-cell">
+        <div class="h-label">Saturday</div>
+        <div class="h-val">7:00 am – 4:00 pm</div>
+      </div>
+      <div class="h-cell">
+        <div class="h-label">Sunday</div>
+        <div class="h-val">8:00 am – 1:00 pm</div>
+      </div>
+      <div class="h-cell">
+        <div class="h-label">Orders & Enquiries</div>
+        <div class="h-val">+267 72 000 000</div>
+      </div>
+    </div>
+
+
+  </main>
+
+  <!-- FOOTER -->
+<!--footer-->
+<footer class="bg-dark text-light py-1">
+    <div class="container">
+        <div class="footer-logo">
+            <div class="navbar-brand poppins-bold" href="index.html"> Thandi's Bakery</div>            
+        </div>
+    </div>
+    <div class="footer-nav">
+                <a href="index.html" class="text-light mx-2">Home</a>
+                <a href="Menu.html" class="text-light mx-2">Menu</a>
+                <a href="Contact.html" class="text-light mx-2">Contact</a>
+                <a href="About.html" class="text-light mx-2">About</a>
+                <a href="feedback.html" class="text-light mx-2">Feedback</a>
+    </div>
+        <div class="footer-bottom">
+            <p class="text-center">&copy; 2026 Thandi's Bakery. All rights reserved.</p>
+            <div class="social-icons text-center mt-3">
+                <a href="#" class="text-light mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>  
+</footer>
+  <script>
+    // ── SLIDER LOGIC ──────────────────────────────────────────
+    const CARD_W = 260 + 18; // card width + gap
+    const positions = {};
+
+    function slide(trackId, dir) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const cards = track.querySelectorAll('.p-card').length;
+      const visible = Math.floor(track.parentElement.offsetWidth / CARD_W);
+      const max = Math.max(0, cards - visible);
+      positions[trackId] = Math.min(max, Math.max(0, (positions[trackId] || 0) + dir));
+      track.style.transform = `translateX(-${positions[trackId] * CARD_W}px)`;
+    }
+
+    // touch / drag swipe on sliders
+    document.querySelectorAll('.slider-viewport').forEach(vp => {
+      let startX = 0, isDragging = false;
+      const track = vp.querySelector('.slider-track');
+
+      vp.addEventListener('mousedown', e => { startX = e.clientX; isDragging = true; });
+      vp.addEventListener('mousemove', e => { if (isDragging) e.preventDefault(); });
+      vp.addEventListener('mouseup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diff = startX - e.clientX;
+        if (Math.abs(diff) > 40) slide(track.id, diff > 0 ? 1 : -1);
+      });
+      vp.addEventListener('mouseleave', () => { isDragging = false; });
+
+      vp.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) slide(track.id, diff > 0 ? 1 : -1);
+      });
+    });
+
+    // ── CATEGORY TAB SCROLL ───────────────────────────────────
+    const sections = ['breads','pastries','cakes','drinks','specials'];
+    const tabs = document.querySelectorAll('.cat-btn');
+    const NAV_OFFSET = 68 + 50;
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        const el = document.getElementById(btn.dataset.id);
+        if (el) window.scrollTo({ top: el.offsetTop - NAV_OFFSET, behavior: 'smooth' });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      let cur = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - NAV_OFFSET - 60) cur = id;
+      });
+      tabs.forEach(t => t.classList.toggle('on', t.dataset.id === cur));
+    });
+
+    // ── IMAGE SHIMMER REMOVE ON LOAD ─────────────────────────
+    document.querySelectorAll('.p-card-img img').forEach(img => {
+      const wrap = img.parentElement;
+      const done = () => wrap.classList.add('loaded');
+      if (img.complete) done();
+      else img.addEventListener('load', done);
+    });
+
+    // ── SCROLL-IN ANIMATION for cards ────────────────────────
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          e.target.style.animationDelay = (i % 5) * 0.07 + 's';
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.p-card').forEach(c => {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(24px)';
+      c.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.3s';
+      obs.observe(c);
+    });
+
+    // add "visible" class trigger
+    const styleTag = document.createElement('style');
+    styleTag.textContent = '.p-card.visible { opacity: 1 !important; transform: translateY(0) !important; }';
+    document.head.appendChild(styleTag);
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+</body>
+</html>

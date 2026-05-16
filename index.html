@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/fav_2.png" type="image/x-icon">
+    <title> Home - Thandi's Bakery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <div class="navbar-brand poppins-bold" href="index.html"> Thandi's Bakery</div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item ">
+                <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="Menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="Contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="About.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="feedback.html">Feedback</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+
+     <!-- carousel -->
+    <div class="carousel">
+        <!-- list item -->
+        <div class="list">
+            <div class="item">
+                <img src="images/rustic-artisan-bread-artfully-arranged-in-natural-sunlight-free-photo.jpg" alt="Artisan Breads">
+                <div class="content">
+                    <div class="title">Artisan Breads</div>
+                    <div class="topic">BAKED DAILY</div>
+                    <div class="des">
+                        From our sourdough to seeded rye, every loaf is hand-crafted with premium ingredients and baked fresh each morning. Experience the perfect crust and tender crumb that keeps customers coming back.
+                    </div>
+                    <div class="buttons">
+                        <button onclick="window.location.href='Menu.html'">EXPLORE BREADS</button>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="images/Cake 3.jpg" alt="Celebration Cakes">
+                <div class="content">
+                    <div class="title">Celebration Cakes</div>
+                    <div class="topic">MADE TO ORDER</div>
+                    <div class="des">
+                        Custom cakes crafted for your special moments. Whether it's a birthday, wedding, or milestone celebration, we create stunning cakes that taste as good as they look. 48-hour notice for custom orders.
+                    </div>
+                    <div class="buttons">
+                        <button onclick="window.location.href='Menu.html#cakes'">EXPLORE CAKES</button>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="images/pastries_1.jpg" alt="Fresh Pastries">
+                <div class="content">
+                    <div class="title">Fresh Pastries</div>
+                    <div class="topic">LAMINATED & GLAZED</div>
+                    <div class="des">
+                        Buttery croissants, pain au chocolat, and Danish pastries made with European butter and laminated to perfection. Best enjoyed warm with your morning coffee. Fresh batch baked every day.
+                    </div>
+                    <div class="buttons">
+                        <button onclick="window.location.href='Menu.html#pastries'">EXPLORE PASTRIES</button>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <img src="images/hot_drinks.jpg" alt="Hot Drinks">
+                <div class="content">
+                    <div class="title">Hot Drinks</div>
+                    <div class="topic">LOCALLY ROASTED</div>
+                    <div class="des">
+                        Pair your treat with our locally roasted espresso, creamy lattes, or specialty drinks. From flat whites to rooibos lattes, each cup is crafted to complement our freshly baked goods perfectly.
+                    </div>
+                    <div class="buttons">
+                        <button onclick="window.location.href='Menu.html#drinks'">EXPLORE DRINKS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="thumbnail">
+            <div class="item">
+                <img src="images/rustic-artisan-bread-artfully-arranged-in-natural-sunlight-free-photo.jpg" alt="Artisan Breads">
+                <div class="content">
+                    <div class="title">
+                        Breads
+                    </div>
+
+                </div>
+            </div>
+            <div class="item">
+                <img src="images/Cake 3.jpg" alt="Celebration Cakes">
+                <div class="content">
+                    <div class="title">
+                        Cakes
+                    </div>
+
+                </div>
+            </div>
+            <div class="item">
+                <img src="images/pastries_1.jpg" alt="Fresh Pastries">
+                <div class="content">
+                    <div class="title">
+                       Pastries
+                    </div>
+
+                </div>
+            </div>
+            <div class="item">
+                <img src="images/hot_drinks.jpg" alt="Hot Drinks">
+                <div class="content">
+                    <div class="title">
+                        Drinks
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="arrows">
+            <button id="prev"><</button>
+            <button id="next">></button>
+        </div>
+        
+        <div class="time"></div>
+    </div>
+
+
+<section class="menu-section" id="cakes">
+      <div class="sec-header">
+        <div class="sec-header-left">
+          <div class="sec-title">Built for Delight</div>
+        </div>
+        <div class="sec-nav">
+          <button class="arrow-btn" onclick="slide('cakes-track', -1)"><i class="fas fa-arrow-left"></i></button>
+          <button class="arrow-btn" onclick="slide('cakes-track', 1)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="cakes-track">
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake 2.jpg">
+              <img src="images/victoria_sponge.jpg" alt="Victoria Sponge">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Victoria Sponge</div>
+              <div class="p-card-desc">Light vanilla sponge layered with strawberry jam and freshly whipped cream.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 280</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/appetizing-chocolate-cake-cherries-chocolate-chips-dark-brown-background-appetizing-chocolate-cake-cherries-372491849.webp">
+              <img src="images/appetizing-chocolate-cake-cherries-chocolate-chips-dark-brown-background-appetizing-chocolate-cake-cherries-372491849.webp" alt="Chocolate Fudge Cake">
+              <div class="p-badges"><span class="badge b-fave">★ Fave</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Chocolate Fudge Cake</div>
+              <div class="p-card-desc">Three layers of dark chocolate sponge with ganache frosting and a glossy mirror glaze.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 320</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/birthday-cake-blue-table-resolution-and-high-quality-beautiful-photo-2REKPYH.jpg">
+              <img src="images/malva_pudding.jpg" alt="Malva Pudding Cake">
+              <div class="p-badges"><span class="badge b-new">New</span></div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Malva Pudding Cake</div>
+              <div class="p-card-desc">A Botswana twist on the Cape classic — warm, sticky, soaked in apricot custard sauce.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 300</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/Sticky-carrot-and-date-cake-with-tahini-maple-icing-29d491d.jpg">
+              <img src="images/Sticky-carrot-and-date-cake-with-tahini-maple-icing-29d491d.jpg" alt="Sticky Carrot & Date">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Sticky Carrot & Date</div>
+              <div class="p-card-desc">Moist spiced carrot cake with medjool dates, topped with tahini maple icing.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 290</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/triple-chocolate-cake-4-600x900.webp">
+              <img src="images/Triple_Chocolate_Cake.jpg" alt="Triple Chocolate">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Triple Chocolate</div>
+              <div class="p-card-desc">Dark, milk and white chocolate layered in a show-stopping 3-tier cake.</div>
+              <div class="p-card-foot"><span class="p-card-price">from P 340</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/vegan_banana.jpg" alt="Vegan Banana Bread">
+              <div class="p-badges">
+                <span class="badge b-vegan">Vegan</span>
+                <span class="badge b-gf">GF</span>
+              </div>
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Vegan Banana Bread</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/white_almond_cake.jpg" alt="Vegan Banana Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">White Almond Wedding Cake</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/birthday-cake-blue-table-resolution-and-high-quality-beautiful-photo-2REKPYH.jpg" alt="Vegan Banana Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Confetti Cake</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+                    
+          <div class="p-card">
+            <div class="p-card-img" data-img="images/cake-1227842_1280.jpg">
+              <img src="images/pinata_cake.webp" alt="Vegan Banana Bread">
+              <div class="p-card-overlay"><button class="quick-order">Order Now</button></div>
+            </div>
+            <div class="p-card-body">
+              <div class="p-card-name">Pinata Cake</div>
+              <div class="p-card-desc">Rich banana loaf with walnuts and dark chocolate chips. No dairy, no eggs, all flavour.</div>
+              <div class="p-card-foot"><span class="p-card-price">P 65</span><span class="p-card-cat">Cake</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+<!-- Why Choose Us Section -->
+<section style="background: linear-gradient(135deg, rgba(200,147,42,0.08) 0%, rgba(151,122,93,0.08) 100%); padding: 4rem 5%; margin: 3rem 0;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h2>Why Choose Thandi's</h2>
+      <p style="color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto;">We're committed to excellence in every bite</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+      <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 40px; margin-bottom: 1rem;">🌾</div>
+        <h3 style="font-size: 18px; font-weight: 600; color: #1a1612; margin-bottom: 0.8rem;">Premium Ingredients</h3>
+        <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">We source only the finest, freshest ingredients from trusted local and international suppliers.</p>
+      </div>
+
+      <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 40px; margin-bottom: 1rem;">👨‍🍳</div>
+        <h3 style="font-size: 18px; font-weight: 600; color: #1a1612; margin-bottom: 0.8rem;">Artisan Crafted</h3>
+        <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">Every item is handmade by skilled bakers using time-honored traditional techniques and modern creativity.</p>
+      </div>
+
+      <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 40px; margin-bottom: 1rem;">⏰</div>
+        <h3 style="font-size: 18px; font-weight: 600; color: #1a1612; margin-bottom: 0.8rem;">Baked Fresh Daily</h3>
+        <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">Nothing sits in storage—everything is baked fresh each morning for guaranteed quality and taste.</p>
+      </div>
+
+      <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 40px; margin-bottom: 1rem;">💚</div>
+        <h3 style="font-size: 18px; font-weight: 600; color: #1a1612; margin-bottom: 0.8rem;">Community Focused</h3>
+        <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">We're deeply rooted in Gaborone, supporting local suppliers and creating jobs in our community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section style="padding: 4rem 5%; background: #fff;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h2>What Our Customers Say</h2>
+      <p style="color: var(--muted); font-size: 16px;">Real feedback from real customers who love our bakes</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+      <div style="background: rgba(151,122,93,0.04); border: 1px solid rgba(200,147,42,0.15); border-radius: 12px; padding: 2rem;">
+        <div style="display: flex; gap: 2px; margin-bottom: 1rem; color: var(--accent-color);">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p style="font-size: 15px; color: #1a1612; line-height: 1.7; margin-bottom: 1.5rem;">"The sourdough is absolutely incredible—crispy crust, perfect tang, and that open crumb structure. I've been a customer for 3 years and the quality never disappoints!"</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">KB</div>
+          <div>
+            <div style="font-weight: 600; color: #1a1612; font-size: 14px;">Kaya B.</div>
+            <div style="font-size: 12px; color: var(--muted);">Verified Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(151,122,93,0.04); border: 1px solid rgba(200,147,42,0.15); border-radius: 12px; padding: 2rem;">
+        <div style="display: flex; gap: 2px; margin-bottom: 1rem; color: var(--accent-color);">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p style="font-size: 15px; color: #1a1612; line-height: 1.7; margin-bottom: 1.5rem;">"I ordered a custom wedding cake and it was beyond expectations! Not only was it stunning, but the flavors were impeccable. Thandi and her team made our day special."</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">MK</div>
+          <div>
+            <div style="font-weight: 600; color: #1a1612; font-size: 14px;">Moipone K.</div>
+            <div style="font-size: 12px; color: var(--muted);">Wedding Cake Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(151,122,93,0.04); border: 1px solid rgba(200,147,42,0.15); border-radius: 12px; padding: 2rem;">
+        <div style="display: flex; gap: 2px; margin-bottom: 1rem; color: var(--accent-color);">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p style="font-size: 15px; color: #1a1612; line-height: 1.7; margin-bottom: 1.5rem;">"Every morning, my first stop is Thandi's for a fresh croissant and cappuccino. The consistency and warmth of service keep me coming back. Truly a gem in Gaborone!"</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">TM</div>
+          <div>
+            <div style="font-weight: 600; color: #1a1612; font-size: 14px;">Thabo M.</div>
+            <div style="font-size: 12px; color: var(--muted);">Regular Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(151,122,93,0.04); border: 1px solid rgba(200,147,42,0.15); border-radius: 12px; padding: 2rem;">
+        <div style="display: flex; gap: 2px; margin-bottom: 1rem; color: var(--accent-color);">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p style="font-size: 15px; color: #1a1612; line-height: 1.7; margin-bottom: 1.5rem;">"The chocolate fudge cake is life-changing! Rich, moist, and not overly sweet. I've ordered it for my last 5 birthdays. Highly recommend to anyone celebrating."</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">ND</div>
+          <div>
+            <div style="font-weight: 600; color: #1a1612; font-size: 14px;">Naledi D.</div>
+            <div style="font-size: 12px; color: var(--muted);">Birthday Cake Lover</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(151,122,93,0.04); border: 1px solid rgba(200,147,42,0.15); border-radius: 12px; padding: 2rem;">
+        <div style="display: flex; gap: 2px; margin-bottom: 1rem; color: var(--accent-color);">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p style="font-size: 15px; color: #1a1612; line-height: 1.7; margin-bottom: 1.5rem;">"As a local business owner, I love supporting Thandi's. Their catering service for our office events has been flawless. Fresh, delicious, and beautifully presented."</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">SL</div>
+          <div>
+            <div style="font-weight: 600; color: #1a1612; font-size: 14px;">Samuel L.</div>
+            <div style="font-size: 12px; color: var(--muted);">Corporate Catering</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(151,122,93,0.04); border: 1px solid rgba(200,147,42,0.15); border-radius: 12px; padding: 2rem;">
+        <div style="display: flex; gap: 2px; margin-bottom: 1rem; color: var(--accent-color);">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p style="font-size: 15px; color: #1a1612; line-height: 1.7; margin-bottom: 1.5rem;">"The vegan banana bread exceeded my expectations! No compromise on flavor or texture. Finally, a bakery that takes dietary preferences seriously."</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">AM</div>
+          <div>
+            <div style="font-weight: 600; color: #1a1612; font-size: 14px;">Amara M.</div>
+            <div style="font-size: 12px; color: var(--muted);">Vegan Customer</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Hours & CTA Section -->
+<section style="padding: 3rem 5%; background: #1a1612; color: white;">
+  <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+
+    <div>
+      <h2>Visit Us Today</h2>
+      <div style="display: grid; gap: 1.5rem;">
+        <div>
+          <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); font-weight: 700; margin-bottom: 0.5rem;">📍 Location</div>
+          <p style="font-size: 15px; line-height: 1.6;">Plot 123, Main Street<br>Gaborone, Botswana</p>
+        </div>
+        <div>
+          <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); font-weight: 700; margin-bottom: 0.5rem;">⏰ Opening Hours</div>
+          <p style="font-size: 15px; line-height: 1.6;">
+            Mon–Fri: 6:30 am – 6:00 pm<br>
+            Sat: 7:00 am – 4:00 pm<br>
+            Sun: 8:00 am – 1:00 pm
+          </p>
+        </div>
+        <div>
+          <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); font-weight: 700; margin-bottom: 0.5rem;">📞 Contact</div>
+          <p style="font-size: 15px; line-height: 1.6;">
+            <a href="tel:+26772000000" style="color: var(--accent-color); text-decoration: none;">+267 72 000 000</a><br>
+            <a href="mailto:hello@thandisbakery.bw" style="color: var(--accent-color); text-decoration: none;">hello@thandisbakery.bw</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <p style="font-size: 16px; line-height: 1.8; margin-bottom: 2rem; color: rgba(255,255,255,0.8);">Don't miss out on today's fresh bakes! Stop by and experience the Thandi's Bakery difference.</p>
+      <button onclick="window.location.href='Contact.html'" style="background: var(--accent-color); color: #1a1612; border: none; padding: 14px 32px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; margin-bottom: 1rem; width: 100%;">Get in Touch</button>
+      <button onclick="window.location.href='Menu.html'" style="background: transparent; color: var(--accent-color); border: 2px solid var(--accent-color); padding: 12px 30px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; width: 100%;">View Full Menu</button>
+    </div>
+
+  </div>
+</section>
+
+<!--footer-->
+<footer class="bg-dark text-light py-1">
+    <div class="container">
+        <div class="footer-logo">
+            <div class="navbar-brand poppins-bold" href="index.html"> Thandi's Bakery</div>            
+        </div>
+    </div>
+    <div class="footer-nav">
+                <a href="index.html" class="text-light mx-2">Home</a>
+                <a href="Menu.html" class="text-light mx-2">Menu</a>
+                <a href="Contact.html" class="text-light mx-2">Contact</a>
+                <a href="About.html" class="text-light mx-2">About</a>
+                <a href="feedback.html" class="text-light mx-2">Feedback</a>
+    </div>
+        <div class="footer-bottom">
+            <p class="text-center">&copy; 2026 Thandi's Bakery. All rights reserved.</p>
+            <div class="social-icons text-center mt-3">
+                <a href="#" class="text-light mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-light mx-2"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>  
+</footer>
+
+    <script src= "script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+
+  </body>
+</html>
